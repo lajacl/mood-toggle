@@ -13,22 +13,27 @@ class MoodModel with ChangeNotifier {
   String get currentMood => _currentMood;
   Color _moodBgColor = Colors.yellow;
   Color get moodBgColor => _moodBgColor;
+  Map<String, int> _moodCounts = {'happy': 0, 'sad': 0, 'excited': 0};
+  Map<String, int> get moodCounts => _moodCounts;
 
   void setHappy() {
     _currentMood = '😁';
     _moodBgColor = Colors.yellow;
+    _moodCounts.update('happy', (value) => value + 1);
     notifyListeners();
   }
 
   void setSad() {
     _currentMood = '🥺';
     _moodBgColor = Colors.blue;
+    _moodCounts.update('sad', (value) => value + 1);
     notifyListeners();
   }
 
   void setExcited() {
     _currentMood = '😃';
     _moodBgColor = Colors.orange;
+    _moodCounts.update('excited', (value) => value + 1);
     notifyListeners();
   }
 }
@@ -57,13 +62,14 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: Text('Mood Toggle Challenge')),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Text('How are you feeling?', style: TextStyle(fontSize: 24)),
             SizedBox(height: 30),
             MoodDisplay(),
             SizedBox(height: 50),
             MoodButtons(),
+            MoodCounter(),
           ],
         ),
       ),
@@ -109,6 +115,43 @@ class MoodButtons extends StatelessWidget {
           child: Text('Excited 😃'),
         ),
       ],
+    );
+  }
+}
+
+// Widget that displays the current mood counts
+class MoodCounter extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<MoodModel>(
+      builder: (context, moodModel, child) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Text(
+              Provider.of<MoodModel>(
+                context,
+                listen: false,
+              ).moodCounts['happy'].toString(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            Text(
+              Provider.of<MoodModel>(
+                context,
+                listen: false,
+              ).moodCounts['sad'].toString(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            Text(
+              Provider.of<MoodModel>(
+                context,
+                listen: false,
+              ).moodCounts['excited'].toString(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ],
+        );
+      },
     );
   }
 }
