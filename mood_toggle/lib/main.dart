@@ -9,20 +9,20 @@ void main() {
 
 // Mood Model - The "Brain" of our app
 class MoodModel with ChangeNotifier {
-  String _currentMood = '😊';
+  String _currentMood = '😁';
   String get currentMood => _currentMood;
   void setHappy() {
-    _currentMood = '😊';
+    _currentMood = '😁';
     notifyListeners();
   }
 
   void setSad() {
-    _currentMood = '😢';
+    _currentMood = '🥺';
     notifyListeners();
   }
 
   void setExcited() {
-    _currentMood = '🎉';
+    _currentMood = '😃';
     notifyListeners();
   }
 }
@@ -84,19 +84,19 @@ class MoodButtons extends StatelessWidget {
           onPressed: () {
             Provider.of<MoodModel>(context, listen: false).setHappy();
           },
-          child: Text('Happy 😊'),
+          child: Text('Happy 😁'),
         ),
         ElevatedButton(
           onPressed: () {
             Provider.of<MoodModel>(context, listen: false).setSad();
           },
-          child: Text('Sad 😢'),
+          child: Text('Sad 🥺'),
         ),
         ElevatedButton(
           onPressed: () {
             Provider.of<MoodModel>(context, listen: false).setExcited();
           },
-          child: Text('Excited 🎉'),
+          child: Text('Excited 😃'),
         ),
       ],
     );
