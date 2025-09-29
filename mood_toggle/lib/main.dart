@@ -11,18 +11,24 @@ void main() {
 class MoodModel with ChangeNotifier {
   String _currentMood = '😁';
   String get currentMood => _currentMood;
+  Color _moodBgColor = Colors.yellow;
+  Color get moodBgColor => _moodBgColor;
+
   void setHappy() {
     _currentMood = '😁';
+    _moodBgColor = Colors.yellow;
     notifyListeners();
   }
 
   void setSad() {
     _currentMood = '🥺';
+    _moodBgColor = Colors.blue;
     notifyListeners();
   }
 
   void setExcited() {
     _currentMood = '😃';
+    _moodBgColor = Colors.orange;
     notifyListeners();
   }
 }
@@ -44,6 +50,10 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Provider.of<MoodModel>(
+        context,
+        listen: true,
+      ).moodBgColor,
       appBar: AppBar(title: Text('Mood Toggle Challenge')),
       body: Center(
         child: Column(
