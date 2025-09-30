@@ -13,13 +13,16 @@ class MoodModel with ChangeNotifier {
   String get currentMood => _currentMood;
   Color _moodBgColor = Colors.yellow;
   Color get moodBgColor => _moodBgColor;
-  Map<String, int> _moodCounts = {'happy': 0, 'sad': 0, 'excited': 0};
+  final Map<String, int> _moodCounts = {'happy': 0, 'sad': 0, 'excited': 0};
   Map<String, int> get moodCounts => _moodCounts;
+  final List<String> _moodHistory = [];
+  List<String> get moodHistory => _moodHistory;
 
   void setHappy() {
     _currentMood = '😁';
     _moodBgColor = Colors.yellow;
     _moodCounts.update('happy', (value) => value + 1);
+    updateHistory('happy');
     notifyListeners();
   }
 
@@ -27,6 +30,7 @@ class MoodModel with ChangeNotifier {
     _currentMood = '🥺';
     _moodBgColor = Colors.blue;
     _moodCounts.update('sad', (value) => value + 1);
+    updateHistory('sad');
     notifyListeners();
   }
 
@@ -34,7 +38,15 @@ class MoodModel with ChangeNotifier {
     _currentMood = '😃';
     _moodBgColor = Colors.orange;
     _moodCounts.update('excited', (value) => value + 1);
+    updateHistory('excited');
     notifyListeners();
+  }
+
+  void updateHistory(String mood) {
+    _moodHistory.insert(0, mood);
+    if (_moodHistory.length > 3) {
+      _moodHistory.removeAt(3);
+    }
   }
 }
 
@@ -70,6 +82,7 @@ class HomePage extends StatelessWidget {
             SizedBox(height: 50),
             MoodButtons(),
             MoodCounter(),
+            MoodHistory(),
           ],
         ),
       ),
@@ -151,6 +164,39 @@ class MoodCounter extends StatelessWidget {
             ),
           ],
         );
+      },
+    );
+  }
+}
+
+// Widget that displays mood history
+class MoodHistory extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<MoodModel>(
+      builder: (context, moodModel, child) {
+        if (Provider.of<MoodModel>(
+          context,
+          listen: false,
+        )._moodHistory.isNotEmpty) {
+          return Column(
+            children: [
+              Text(
+                'Mood History:',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              Column(
+                children: Provider.of<MoodModel>(
+                  context,
+                  listen: false,
+                )._moodHistory.map((mood) => Text(mood)).toList(),
+              ),
+            ],
+          );
+        } else {
+          return Text('No history yet');
+        }
+        ;
       },
     );
   }
